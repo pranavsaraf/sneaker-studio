@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
         <div>
           <p className="text-lg font-black uppercase">{BRAND.name}<span className="text-signal">.</span></p>
-          <p className="mt-2 max-w-xs text-sm text-muted">Custom sneakers designed by you and hand-painted by artists in India.</p>
+          <p className="mt-2 max-w-xs text-sm text-muted">Sole + kalā (art). Custom sneakers designed by you and hand-painted by artists in India.</p>
         </div>
         <div className="text-sm">
           <p className="eyebrow mb-3">Explore</p>

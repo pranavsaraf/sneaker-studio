@@ -1,4 +1,4 @@
-# Sneaker studio (working name: Solefy)
+# Sneaker studio (brand: Solekala — sole + kalā, "art for your soles")
 
 Custom-sneaker website: customers design a pair in a 2D studio, get four instant concepts from a sentence, a vibe and a reference photo, and send it for an artist-approved quote. Built to run at **₹0 per month**.
 

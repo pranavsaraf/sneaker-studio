@@ -9,7 +9,7 @@ function normalizeWhatsapp(raw: string): string {
 }
 
 export const BRAND = {
-  name: process.env.NEXT_PUBLIC_BRAND_NAME || "Solefy",
+  name: process.env.NEXT_PUBLIC_BRAND_NAME || "Solekala",
   tagline: "Your imagination. Your sneakers.",
   instagram: process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE || "",
   whatsapp: normalizeWhatsapp(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ""), // stored as digits with country code, e.g. 919876543210
