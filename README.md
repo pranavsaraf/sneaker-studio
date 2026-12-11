@@ -34,7 +34,7 @@ npm run dev
 3. Add environment variables (optional, can be done later): `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_INSTAGRAM_HANDLE`, `QUOTE_WEBHOOK_URL`, `QUOTE_WEBHOOK_SECRET`.
 4. Deploy. Every push to `main` redeploys automatically.
 
-> Vercel's Hobby plan is for personal, non-commercial use. It's fine for building and testing. Before you take paid orders, either move to Vercel Pro or deploy the same repo for free on Cloudflare Pages or Netlify, whose free plans allow commercial sites.
+> Vercel's Hobby plan is for personal, non-commercial use only. It's fine for building and testing. Before taking paid orders, move to Vercel Pro (about $20/month) or another host whose terms allow commercial use on its free tier, such as Cloudflare Workers via the OpenNext adapter (confirm the terms first).
 
 ## Costs
 | Item | Cost |
