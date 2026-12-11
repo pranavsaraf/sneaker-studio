@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sneaker studio (working name: Solefy)
 
-## Getting Started
+Custom-sneaker website: customers design a pair in a 2D studio, get four instant concepts from a sentence, a vibe and a reference photo, and send it for an artist-approved quote. Built to run at **₹0 per month**.
 
-First, run the development server:
+## What's inside
 
+| Page | What it does |
+| --- | --- |
+| `/` | Landing page: hero, how it works, concept gallery, pricing, BYOS, FAQ |
+| `/studio` | Design studio: idea → 4 concepts, colours per panel, 2 pattern layers, text, base model, live price, undo/redo, save, share link, PNG export, quote request |
+| `/d?d=…` | Shared design view with paint list and "remix" |
+| `/my-designs` | Designs and quote requests saved in the browser |
+| `/how-it-works` | Order flow, BYOS eligibility, price table |
+| `/policies` | Preview promise, refunds, BYOS terms, shipping, original-art policy, privacy |
+| `/api/quote` | Receives quote requests; forwards to a Google Sheet if configured |
+| `/api/render` | Optional AI photo-real render (off by default; the only part that can cost money) |
+
+Prices and tiers live in `src/lib/config.ts`. The concept generator, original-art filter and paint palette are in `src/lib/design.ts`. The shoe drawings are in `src/components/Sneaker.tsx`.
+
+### How quotes reach you (free)
+1. Customer submits → `/api/quote` → (optional) Google Sheet row. See `docs/google-sheet-inbox.md`.
+2. Customer taps **Send on WhatsApp**, which opens a chat with your number pre-filled with the request and a link to the design.
+
+## Run locally
 ```bash
+npm install
+cp .env.example .env.local   # optional
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy on Vercel (free Hobby plan)
+1. vercel.com → **Add New → Project** → import this GitHub repo.
+2. Framework: Next.js (auto-detected). No build settings to change.
+3. Add environment variables (optional, can be done later): `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_INSTAGRAM_HANDLE`, `QUOTE_WEBHOOK_URL`, `QUOTE_WEBHOOK_SECRET`.
+4. Deploy. Every push to `main` redeploys automatically.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> Vercel's Hobby plan is for personal, non-commercial use. It's fine for building and testing. Before you take paid orders, either move to Vercel Pro or deploy the same repo for free on Cloudflare Pages or Netlify, whose free plans allow commercial sites.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Costs
+| Item | Cost |
+| --- | --- |
+| Hosting (Vercel Hobby) | ₹0 |
+| Concept generator (runs in the browser) | ₹0 |
+| Order inbox (Google Sheet + Apps Script) | ₹0 |
+| WhatsApp hand-off | ₹0 |
+| Custom domain | optional, about ₹800–1,000 a year |
+| AI photo-real render | optional, about ₹3–6 per image, off by default |
