@@ -1,10 +1,18 @@
 // Central business settings. Change the brand name or prices here and the whole site updates.
 
+// Accepts "9876543210", "+91 98765 43210", "09876543210" or "919876543210".
+function normalizeWhatsapp(raw: string): string {
+  let d = raw.replace(/\D/g, "");
+  if (d.length === 11 && d.startsWith("0")) d = d.slice(1);
+  if (d.length === 10) d = "91" + d;
+  return d;
+}
+
 export const BRAND = {
   name: process.env.NEXT_PUBLIC_BRAND_NAME || "Solefy",
   tagline: "Your imagination. Your sneakers.",
   instagram: process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE || "",
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "", // digits with country code, e.g. 919876543210
+  whatsapp: normalizeWhatsapp(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ""), // stored as digits with country code, e.g. 919876543210
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   city: process.env.NEXT_PUBLIC_STUDIO_CITY || "India",
 };
