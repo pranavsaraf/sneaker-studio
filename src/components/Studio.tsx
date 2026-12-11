@@ -41,6 +41,14 @@ const TABS: { id: Tab; label: string }[] = [
 
 const STYLES = ["Minimal", "Graffiti", "Floral", "Anime-style", "Desi / wedding", "Space", "Ocean", "Racing", "Geometric", "Skate retro", "Couple / love", "Fire"];
 const AI_RENDER = process.env.NEXT_PUBLIC_AI_RENDER === "1";
+const BACKDROPS = [
+  { id: "night", label: "Night", css: "" },
+  { id: "lilac", label: "Lilac", css: "linear-gradient(135deg,#c7b8ff,#ff8fd0)" },
+  { id: "butter", label: "Butter", css: "linear-gradient(135deg,#ffe27a,#ffb36b)" },
+  { id: "mint", label: "Mint", css: "linear-gradient(135deg,#9ef0c8,#8fd3ff)" },
+  { id: "volt", label: "Volt", css: "linear-gradient(135deg,#d7ff3a,#9ef0c8)" },
+  { id: "sunset", label: "Sunset", css: "linear-gradient(135deg,#ff5a1f,#ff8fd0 55%,#c7b8ff)" },
+];
 
 export default function Studio() {
   const params = useSearchParams();
@@ -56,6 +64,7 @@ export default function Studio() {
   const [toast, setToast] = useState<string | null>(null);
   const [submitOpen, setSubmitOpen] = useState(false);
   const svgWrap = useRef<HTMLDivElement>(null);
+  const [backdrop, setBackdrop] = useState(BACKDROPS[0]);
 
   // idea tab state
   const [prompt, setPrompt] = useState(initial.prompt || "");
@@ -204,35 +213,52 @@ export default function Studio() {
 
   // ---------- UI ----------
   return (
-    <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] px-0 pb-28 sm:px-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-x-6 lg:pb-10 lg:pt-6">
+    <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] px-0 pb-28 sm:px-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-6 lg:pb-10 lg:pt-6">
       {/* STAGE */}
       <section className="lg:col-start-1 lg:row-start-1">
-        <div className="shoe-stage relative sm:rounded-[1.5rem] px-2 pt-10 pb-4 sm:px-6">
-          <div className="absolute left-4 top-3 right-4 flex items-center justify-between gap-2">
+        <div className="shoe-stage relative sm:rounded-[1.5rem] px-2 pt-12 pb-4 sm:px-6 sm:border-2 sm:border-ink" style={backdrop.css ? { background: backdrop.css } : undefined}>
+          <div className="absolute left-3 top-3 right-3 flex items-center justify-between gap-2">
             <input
               value={name}
               onChange={(e) => setName(e.target.value.slice(0, 40))}
-              className="w-40 bg-transparent text-sm font-bold outline-none focus:underline"
+              className={`w-28 sm:w-40 bg-transparent text-sm font-black outline-none focus:underline ${backdrop.css ? "text-ink" : ""}`}
               aria-label="Design name"
             />
             <div className="flex gap-1">
-              <button className="chip" onClick={undo} disabled={pos === 0} aria-label="Undo">↶</button>
-              <button className="chip" onClick={redo} disabled={pos >= history.length - 1} aria-label="Redo">↷</button>
+              <button className={`chip !px-2.5 ${backdrop.css ? "!border-ink/40 text-ink" : ""}`} onClick={undo} disabled={pos === 0} aria-label="Undo">↶</button>
+              <button className={`chip !px-2.5 ${backdrop.css ? "!border-ink/40 text-ink" : ""}`} onClick={redo} disabled={pos >= history.length - 1} aria-label="Redo">↷</button>
               <button
-                className="chip"
+                className={`chip !px-2.5 ${backdrop.css ? "!border-ink/40 text-ink" : ""}`}
                 onClick={() => {
                   commit(structuredClone(DEFAULT_DESIGN));
                   setConcepts([]);
                 }}
               >
-                Reset
+                <span aria-hidden>↺</span>
+                <span className="sr-only sm:not-sr-only sm:ml-1">Reset</span>
               </button>
             </div>
           </div>
           <div ref={svgWrap}>
             <Sneaker design={design} className="w-full" highlight={tab === "colours" ? part : null} onZoneClick={(z) => { setPart(z); setTab("colours"); }} />
           </div>
-          <p className="text-center text-xs text-muted">Tap any panel to colour it · Preview of the artist&apos;s brief, not a photo</p>
+          <div className="mt-1 flex items-center justify-between gap-2">
+            <div className="flex gap-1.5" role="radiogroup" aria-label="Backdrop">
+              {BACKDROPS.map((b) => (
+                <button
+                  key={b.id}
+                  role="radio"
+                  aria-checked={backdrop.id === b.id}
+                  aria-label={`${b.label} backdrop`}
+                  title={`${b.label} backdrop`}
+                  onClick={() => setBackdrop(b)}
+                  className={`h-6 w-6 rounded-full border-2 ${backdrop.id === b.id ? "border-bone scale-110" : "border-black/40"}`}
+                  style={{ background: b.css || "#17161b" }}
+                />
+              ))}
+            </div>
+            <p className={`text-right text-[11px] ${backdrop.css ? "text-ink/70" : "text-muted"}`}>Tap a panel to colour it</p>
+          </div>
         </div>
       </section>
 
@@ -263,8 +289,8 @@ export default function Studio() {
               ))}
             </div>
           ) : null}
-          <button className="btn btn-primary mt-4 w-full" onClick={() => setSubmitOpen(true)}>
-            Get artist-approved quote →
+          <button className="btn btn-primary mt-4 w-full shadow-[4px_4px_0_#f2efe9]" onClick={() => setSubmitOpen(true)}>
+            Lock it in — get my quote ✦
           </button>
           <p className="mt-2 text-center text-xs text-muted">Free · No payment until you approve the final quote</p>
         </div>
@@ -288,7 +314,7 @@ export default function Studio() {
                 <textarea
                   id="prompt"
                   className="field mt-2 min-h-24"
-                  placeholder="e.g. black and purple night sky with tiny stars, subtle and classy"
+                  placeholder="e.g. black and purple night sky with tiny stars, lowkey classy"
                   value={prompt}
                   maxLength={240}
                   onChange={(e) => setPrompt(e.target.value)}
@@ -332,7 +358,7 @@ export default function Studio() {
                 </div>
               </div>
               <button className="btn btn-primary w-full" onClick={() => runIdea(true)} disabled={!prompt.trim() && !style && !refPalette.length}>
-                {concepts.length ? "Generate 4 new concepts" : "Generate 4 concepts"}
+                {concepts.length ? "Cook 4 more ✦" : "Generate 4 concepts ✦"}
               </button>
               {filterNote ? <p className="rounded-xl border border-signal/40 bg-signal/10 p-3 text-sm">{filterNote}</p> : null}
               {concepts.length ? (
