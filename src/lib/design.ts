@@ -25,7 +25,11 @@ export type PatternType =
   | "drip"
   | "splatter"
   | "flames"
-  | "speed";
+  | "speed"
+  | "hearts"
+  | "lightning"
+  | "chevron"
+  | "mandala";
 
 export type TextFont = "block" | "script" | "mono";
 export type TextZone = "side" | "heel" | "toe";
@@ -80,6 +84,10 @@ export const PATTERNS: { id: PatternType; label: string }[] = [
   { id: "splatter", label: "Splatter" },
   { id: "flames", label: "Flames" },
   { id: "speed", label: "Speed lines" },
+  { id: "hearts", label: "Hearts" },
+  { id: "lightning", label: "Lightning" },
+  { id: "chevron", label: "Truck-art chevron" },
+  { id: "mandala", label: "Mandala" },
 ];
 
 // A palette of paint colours an artist can actually mix and match.
@@ -216,7 +224,7 @@ export function paintColors(d: Design): string[] {
 export function estimateTier(d: Design): { tier: TierId; reasons: string[] } {
   const colors = paintColors(d).length;
   const heavy = d.patterns.filter((p) =>
-    ["paisley", "petals", "flames", "splatter", "drip", "stars", "speed"].includes(p.type),
+    ["paisley", "petals", "flames", "splatter", "drip", "stars", "speed", "mandala", "lightning"].includes(p.type),
   ).length;
   const big = d.patterns.some((p) => p.zone === "upper");
   const reasons: string[] = [];
@@ -339,14 +347,16 @@ const THEMES: Theme[] = [
   { re: /galaxy|space|star|cosmic|night|moon/i, palette: ["#141414", "#5b2bd9", "#b9a7ff", "#f4f1ea"], patterns: ["stars", "splatter"] },
   { re: /flor|flower|bloom|garden|spring|petal/i, palette: ["#f4f1ea", "#ff4fa3", "#1f5c3a", "#ffcc29"], patterns: ["petals", "dots"] },
   { re: /graffiti|street|urban|drip|paint|splash/i, palette: ["#141414", "#d7ff3a", "#ff4fa3", "#f4f1ea"], patterns: ["drip", "splatter"] },
-  { re: /desi|indian|mandala|paisley|ethnic|wedding|shaadi|mehndi|haldi|rangoli|festive|diwali/i, palette: ["#6d1a2b", "#c8a24a", "#f4f1ea", "#ff5a1f"], patterns: ["paisley", "triangles"] },
+  { re: /desi|indian|mandala|paisley|ethnic|wedding|shaadi|mehndi|haldi|rangoli|festive|diwali/i, palette: ["#6d1a2b", "#c8a24a", "#f4f1ea", "#ff5a1f"], patterns: ["paisley", "mandala"] },
+  { re: /truck|horn ok|highway|dhaba/i, palette: ["#ffcc29", "#d7263d", "#1f5c3a", "#2457ff"], patterns: ["chevron", "petals"] },
+  { re: /electric|thunder|lightning|storm|static/i, palette: ["#141414", "#d7ff3a", "#5b2bd9", "#f4f1ea"], patterns: ["lightning", "speed"] },
   { re: /fire|flame|hot|blaze|lava/i, palette: ["#141414", "#ff5a1f", "#ffcc29", "#d7263d"], patterns: ["flames", "speed"] },
   { re: /skate|checker|check|retro|90s|vintage/i, palette: ["#141414", "#f4f1ea", "#d7263d", "#ffcc29"], patterns: ["checker", "stripes"] },
   { re: /geometric|abstract|bauhaus|shape|modern|art/i, palette: ["#2457ff", "#ff5a1f", "#ffcc29", "#f4f1ea"], patterns: ["triangles", "dots"] },
   { re: /anime|manga|comic|cartoon|pop/i, palette: ["#f4f1ea", "#141414", "#d7263d", "#2457ff"], patterns: ["speed", "dots"] },
   { re: /racing|race|speed|motorsport|track/i, palette: ["#d7263d", "#141414", "#f4f1ea", "#ffcc29"], patterns: ["checker", "speed"] },
   { re: /sport|cricket|football|team|jersey/i, palette: ["#1c2a59", "#ffcc29", "#f4f1ea", "#d7263d"], patterns: ["stripes", "speed"] },
-  { re: /love|couple|valentine|heart|anniversary/i, palette: ["#f4f1ea", "#d7263d", "#ff4fa3", "#6d1a2b"], patterns: ["dots", "petals"] },
+  { re: /love|couple|valentine|heart|anniversary/i, palette: ["#f4f1ea", "#d7263d", "#ff4fa3", "#6d1a2b"], patterns: ["hearts", "dots"] },
   { re: /minimal|clean|simple|subtle|classy/i, palette: ["#f4f1ea", "#141414", "#8e8e8e", "#c79a6b"], patterns: ["none"] },
   { re: /nature|forest|earth|camo|jungle|leaf/i, palette: ["#1f5c3a", "#c79a6b", "#4a2c1d", "#f4f1ea"], patterns: ["petals", "splatter"] },
   { re: /sunset|summer|tropical|citrus/i, palette: ["#ff5a1f", "#ffcc29", "#ff4fa3", "#5b2bd9"], patterns: ["waves", "stripes"] },

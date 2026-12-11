@@ -431,9 +431,42 @@ function PatternDef({ id, layer }: { id: string; layer: PatternLayer }) {
           <rect x={s * 1.4} y={s * 0.55} width={s * 1.2} height={s * 0.05} fill={col} />
         </pattern>
       );
+    case "hearts":
+      return (
+        <pattern id={id} width={s * 1.2} height={s * 1.1} patternUnits="userSpaceOnUse">
+          <path d={heartPath(s * 0.35, s * 0.3, s * 0.24)} fill={col} />
+          <path d={heartPath(s * 0.95, s * 0.82, s * 0.14)} fill={col} opacity="0.75" />
+        </pattern>
+      );
+    case "lightning":
+      return (
+        <pattern id={id} width={s * 1.4} height={s * 1.6} patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+          <path d={`M${s * 0.5} 0 L${s * 0.2} ${s * 0.75} L${s * 0.45} ${s * 0.75} L${s * 0.3} ${s * 1.5} L${s * 0.85} ${s * 0.6} L${s * 0.58} ${s * 0.6} L${s * 0.8} 0 Z`} fill={col} />
+        </pattern>
+      );
+    case "chevron":
+      return (
+        <pattern id={id} width={s} height={s * 0.7} patternUnits="userSpaceOnUse">
+          <path d={`M0 ${s * 0.45} L${s / 2} 0 L${s} ${s * 0.45} L${s} ${s * 0.65} L${s / 2} ${s * 0.2} L0 ${s * 0.65} Z`} fill={col} />
+        </pattern>
+      );
+    case "mandala":
+      return (
+        <pattern id={id} width={s * 1.8} height={s * 1.8} patternUnits="userSpaceOnUse">
+          {Array.from({ length: 8 }).map((_, k) => (
+            <ellipse key={k} cx={s * 0.9} cy={s * 0.5} rx={s * 0.1} ry={s * 0.32} fill="none" stroke={col} strokeWidth={s * 0.05} transform={`rotate(${k * 45} ${s * 0.9} ${s * 0.9})`} />
+          ))}
+          <circle cx={s * 0.9} cy={s * 0.9} r={s * 0.14} fill={col} />
+          <circle cx={s * 0.9} cy={s * 0.9} r={s * 0.75} fill="none" stroke={col} strokeWidth={s * 0.03} strokeDasharray={`${s * 0.06} ${s * 0.08}`} />
+        </pattern>
+      );
     default:
       return null;
   }
+}
+
+function heartPath(cx: number, cy: number, r: number) {
+  return `M${cx} ${cy + r * 0.9} C ${cx - r * 1.6} ${cy - r * 0.2} ${cx - r * 0.6} ${cy - r * 1.4} ${cx} ${cy - r * 0.45} C ${cx + r * 0.6} ${cy - r * 1.4} ${cx + r * 1.6} ${cy - r * 0.2} ${cx} ${cy + r * 0.9} Z`;
 }
 
 function PatternFill({ layer, patternId, seed }: { layer: PatternLayer; patternId: string; seed: number }) {

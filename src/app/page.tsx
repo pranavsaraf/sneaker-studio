@@ -118,7 +118,7 @@ export default function Home() {
             <p className="eyebrow">Studio concepts</p>
             <h2 className="display mt-3 text-5xl sm:text-7xl">Steal this vibe</h2>
           </div>
-          <Link href="/studio" className="hidden text-sm text-muted hover:text-bone sm:block">Open studio →</Link>
+          <Link href="/drops" className="hidden text-sm text-muted hover:text-bone sm:block">See all of Drop 001 →</Link>
         </div>
         <p className="mt-3 max-w-xl text-sm text-muted">Made in our studio, not photos. Tap one, remix it, make it yours.</p>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -138,6 +138,10 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <div className="mx-auto max-w-6xl px-4 pt-10 text-center">
+        <Link href="/drops" className="btn btn-ghost">See all 12 in Drop 001 →</Link>
+      </div>
 
       {/* PRICING */}
       <section className="mx-auto max-w-6xl px-4 py-24" id="pricing">

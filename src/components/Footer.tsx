@@ -13,6 +13,7 @@ export default function Footer() {
           <p className="eyebrow mb-3">Explore</p>
           <ul className="space-y-2 text-muted">
             <li><Link href="/studio" className="hover:text-bone">Design studio</Link></li>
+            <li><Link href="/drops" className="hover:text-bone">Drop 001</Link></li>
             <li><Link href="/how-it-works" className="hover:text-bone">How it works & BYOS</Link></li>
             <li><Link href="/my-designs" className="hover:text-bone">My designs</Link></li>
           </ul>
